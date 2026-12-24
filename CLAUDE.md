@@ -1,7 +1,8 @@
 # wpmflex.com — working notes for Claude
 
 Free typing-speed (WPM) test built as a **true pixel-art arcade cabinet**
-("TYPE RUSH"). Static, zero-dependency site: vanilla HTML/CSS/JS, no build step,
+(genre name "TYPE RUSH"; the homepage marquee reads "WPM FLEX", the other test
+pages read "TYPE RUSH"). Static, zero-dependency site: vanilla HTML/CSS/JS, no build step,
 GitHub Pages (`CNAME` → wpmflex.com, Cloudflare DNS). Everything runs
 client-side; nothing is uploaded.
 
@@ -41,6 +42,9 @@ driving the SAME engine in `app.js`. See "Tool pages" below.
   monotonicity, that each model reproduces its cited figures, that every test
   page loads `percentile.js` before `app.js`, and that no shipped file claims
   the percentiles come from this site's visitors.
+- `test/homepage-metadata.test.js` — guards the homepage's "WPM test" title,
+  `<h1>` and marquee, and that every article links to `/` from a body paragraph
+  with "WPM test" in the link text.
 - `assets/js/nav.js` — the portfolio toolbar's behaviour, loaded on **every**
   page. Separate from `app.js` because only the six test pages load that one,
   and the articles and legal pages need the chrome to work too. Pure
@@ -149,7 +153,8 @@ Quality bar: **metekamil.com** (a real pixel-art VS screen). Technique — true
   offset `text-shadow` (no `-webkit-text-stroke`, no `skewX`, no blurred glows).
 - **Animated diagonal-stripe CRT backdrop** (`.crt-screen`, `stripe-scroll`) +
   scanline `::after` overlay.
-- **Full cabinet**: `.cabinet` → `.marquee` (pixel logo TYPE RUSH) →
+- **Full cabinet**: `.cabinet` → `.marquee` (pixel logo: WPM FLEX on the
+  homepage, TYPE RUSH on the other test pages) →
   `.crt`/`.crt-screen` (`.rush-strip` mode/best · `.rush-hud` WPM/COMBO/ACC/TIME
   gauges · the typed passage · the results screen) → `.deck` (mode-select pixel
   buttons + NEW RUN pixel button + coin door). The results render **on the CRT**
